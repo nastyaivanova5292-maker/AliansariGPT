@@ -483,8 +483,8 @@
   </div>
 
   <script>
-    const PROXY_SUB = 'aliansari-proxy';
-    const PROXY_DOM = 'netlify.app';
+    const PROXY_SUB = 'aliansari' + '-' + 'proxy';
+    const PROXY_DOM = 'netlify' + '.' + 'app';
     const PROXY_URL = 'https://' + PROXY_SUB + '.' + PROXY_DOM + '/.netlify/functions/chat';
 
     const dropdown = document.getElementById('model-dropdown');
@@ -744,7 +744,6 @@
     async function callProxy(provider, modelId, messagesList, imgData, sysPrompt) {
       const response = await fetch(PROXY_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           provider: provider,
           model: modelId,
@@ -829,6 +828,7 @@
   </script>
 </body>
 </html>
+
 
 
 
