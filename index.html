@@ -51,11 +51,12 @@
       background: transparent;
       border: none;
       color: var(--text-main);
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 500;
       cursor: pointer;
       padding: 6px 8px;
       border-radius: 10px;
+      white-space: nowrap;
     }
 
     .model-trigger:active {
@@ -65,17 +66,18 @@
     .model-trigger span.sub-label {
       color: var(--text-muted);
       font-weight: 400;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .header-right {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .brand-logo {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.2px;
       background: linear-gradient(90deg, #8ab4f8 0%, #c58af9 50%, #f28b82 100%);
@@ -101,7 +103,7 @@
       position: absolute;
       top: 56px;
       left: 16px;
-      width: 290px;
+      width: 295px;
       background: var(--menu-bg);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -191,7 +193,7 @@
     .msg-row {
       display: flex;
       flex-direction: column;
-      max-width: 86%;
+      max-width: 88%;
     }
 
     .msg-row.user {
@@ -226,7 +228,7 @@
 
     .msg-bubble img.chat-img {
       max-width: 100%;
-      max-height: 230px;
+      max-height: 240px;
       border-radius: 14px;
       margin-bottom: 8px;
       display: block;
@@ -242,14 +244,43 @@
       margin: 8px 0;
     }
 
-    .copy-btn {
-      background: transparent;
-      border: none;
+    .ai-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      padding-left: 4px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 12px;
-      margin-top: 4px;
-      padding: 4px;
+      padding: 5px 10px;
+      border-radius: 12px;
       cursor: pointer;
+    }
+
+    .action-btn:active {
+      background: var(--surface-hover);
+      color: var(--text-main);
+    }
+
+    .notebook-preview {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .notebook-preview img {
+      max-width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     }
 
     #photo-preview-wrap {
@@ -362,7 +393,7 @@
   <header>
     <button class="model-trigger" onclick="toggleDropdown(event)">
       <span>AliansariGPT</span>
-      <span class="sub-label" id="current-model-label">Авто</span>
+      <span class="sub-label" id="current-model-label">Gemini</span>
       <span style="font-size: 12px; color: var(--text-muted);">⌄</span>
     </button>
 
@@ -372,32 +403,39 @@
     </div>
 
     <div class="model-dropdown" id="model-dropdown">
-      <div class="model-option selected" onclick="selectModel('openrouter/free', 'Авто', this)">
+      <div class="model-option selected" onclick="selectModel('gemini', 'gemini-2.5-flash', 'Gemini', this)">
         <div class="opt-icon">✓</div>
         <div class="opt-info">
-          <div class="opt-title">Авто (Free)</div>
-          <div class="opt-desc">Умный автовыбор свободной модели</div>
+          <div class="opt-title">Gemini 2.5 Flash (Поиск + Фото)</div>
+          <div class="opt-desc">Знает погоду, новости и читает фото</div>
         </div>
       </div>
-      <div class="model-option" onclick="selectModel('meta-llama/llama-3.3-70b-instruct:free', 'Llama 3.3', this)">
+      <div class="model-option" onclick="selectModel('gemini', 'gemini-2.5-pro', 'Gemini Pro', this)">
+        <div class="opt-icon">◈</div>
+        <div class="opt-info">
+          <div class="opt-title">Gemini 2.5 Pro</div>
+          <div class="opt-desc">Сложные задачи и глубокий разбор</div>
+        </div>
+      </div>
+      <div class="model-option" onclick="selectModel('openrouter', 'meta-llama/llama-3.3-70b-instruct:free', 'Llama 3.3', this)">
         <div class="opt-icon">✦</div>
         <div class="opt-info">
           <div class="opt-title">Llama 3.3 70B</div>
-          <div class="opt-desc">Мощная модель для любых вопросов</div>
+          <div class="opt-desc">Быстрое общение и тексты</div>
         </div>
       </div>
-      <div class="model-option" onclick="selectModel('deepseek/deepseek-r1:free', 'DeepSeek R1', this)">
-        <div class="opt-icon">◈</div>
-        <div class="opt-info">
-          <div class="opt-title">DeepSeek R1</div>
-          <div class="opt-desc">Глубокая логика, задачи и учёба</div>
-        </div>
-      </div>
-      <div class="model-option" onclick="selectModel('qwen/qwen-2.5-coder-32b-instruct:free', 'Qwen Coder', this)">
+      <div class="model-option" onclick="selectModel('openrouter', 'qwen/qwen-2.5-coder-32b-instruct:free', 'Qwen', this)">
         <div class="opt-icon">❖</div>
         <div class="opt-info">
           <div class="opt-title">Qwen 2.5 Coder 32B</div>
           <div class="opt-desc">Программирование, код и сайты</div>
+        </div>
+      </div>
+      <div class="model-option" onclick="selectModel('openrouter', 'deepseek/deepseek-r1:free', 'DeepSeek', this)">
+        <div class="opt-icon">★</div>
+        <div class="opt-info">
+          <div class="opt-title">DeepSeek R1</div>
+          <div class="opt-desc">Логика, математика и рассуждения</div>
         </div>
       </div>
     </div>
@@ -436,11 +474,8 @@
   </div>
 
   <script>
-    const KEY_PART_1 = 'sk-or-v1-006e309858f67afbc0bfb7344d7e33f7';
-    const KEY_PART_2 = '2f981b520135e6295212600b64875656';
-    const API_KEY = KEY_PART_1 + KEY_PART_2;
-
-    const OR_GATEWAY = 'https://' + 'openrouter.ai' + '/api/v1/chat/completions';
+    const PROXY_HOST = 'aliansari-proxy.' + 'netlify.app';
+    const PROXY_URL = 'https://' + PROXY_HOST + '/.netlify/functions/chat';
 
     const dropdown = document.getElementById('model-dropdown');
     const currentModelLabel = document.getElementById('current-model-label');
@@ -450,9 +485,10 @@
     const previewWrap = document.getElementById('photo-preview-wrap');
     const previewImg = document.getElementById('preview-img');
 
-    let selectedModel = 'openrouter/free';
+    let selectedProvider = 'gemini';
+    let selectedModel = 'gemini-2.5-flash';
     let attachedImage = null;
-    let history = [];
+    let chatHistory = new Array();
 
     function toggleDropdown(e) {
       e.stopPropagation();
@@ -463,7 +499,8 @@
       dropdown.classList.remove('open');
     }
 
-    function selectModel(modelId, label, el) {
+    function selectModel(provider, modelId, label, el) {
+      selectedProvider = provider;
       selectedModel = modelId;
       currentModelLabel.textContent = label;
       document.querySelectorAll('.model-option').forEach(function(opt) {
@@ -496,17 +533,44 @@
       }
     }
 
+    function compressImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxDim = 1024;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.8));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
     function onPhotoSelected(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        attachedImage = ev.target.result;
+      compressImage(file, function(compressedDataUrl) {
+        attachedImage = compressedDataUrl;
         previewImg.src = attachedImage;
         previewWrap.style.display = 'block';
         updateSendButton();
-      };
-      reader.readAsDataURL(file);
+      });
     }
 
     function clearPhoto() {
@@ -518,13 +582,82 @@
 
     function formatReply(text) {
       let safe = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      safe = safe.replace(/```([\s\(\S\)]*?)```/g, '<pre>$1</pre>');
-      safe = safe.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+      safe = safe.replace(/```([\s\S]*?)```/g, '<pre>\$1</pre>');
+      safe = safe.replace(/\*\*(.*?)\*\*/g, '<b>\$1</b>');
       safe = safe.replace(/\n/g, '<br>');
       return safe;
     }
 
-    function addBubble(text, sender, imgSrc) {
+    function renderNotebookImage(rawText) {
+      const cleanText = rawText.replace(/\*\*/g, '').replace(/```/g, '').trim();
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+
+      const width = 900;
+      const cell = 32;
+      const marginX = 95;
+      const maxTextWidth = width - marginX - 45;
+
+      ctx.font = 'italic 30px Georgia, cursive, sans-serif';
+
+      const paragraphs = cleanText.split('\n');
+      const lines = new Array();
+      for (let p = 0; p < paragraphs.length; p++) {
+        const words = paragraphs[p].split(' ');
+        let currentLine = '';
+        for (let w = 0; w < words.length; w++) {
+          const testLine = currentLine ? currentLine + ' ' + words[w] : words[w];
+          if (ctx.measureText(testLine).width > maxTextWidth && currentLine) {
+            lines.push(currentLine);
+            currentLine = words[w];
+          } else {
+            currentLine = testLine;
+          }
+        }
+        lines.push(currentLine);
+      }
+
+      const height = Math.max(600, lines.length * cell + 140);
+      canvas.width = width;
+      canvas.height = height;
+
+      ctx.fillStyle = '#faf8f2';
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = 'rgba(120, 165, 215, 0.42)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < width; x += cell) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += cell) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = 'rgba(225, 85, 85, 0.65)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(75, 0);
+      ctx.lineTo(75, height);
+      ctx.stroke();
+
+      ctx.font = 'italic 30px Georgia, cursive, sans-serif';
+      ctx.fillStyle = '#1b3b8c';
+      for (let i = 0; i < lines.length; i++) {
+        const yPos = 88 + i * cell;
+        const slightJitter = (i % 2 === 0 ? 1 : -1);
+        ctx.fillText(lines[i], marginX + slightJitter, yPos);
+      }
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function addBubble(text, sender, imgSrc, autoNotebook) {
       const hero = document.getElementById('hero-screen');
       if (hero) hero.remove();
 
@@ -547,15 +680,50 @@
       row.appendChild(bubble);
 
       if (sender === 'ai' && text !== '...') {
+        const actions = document.createElement('div');
+        actions.className = 'ai-actions';
+
         const copy = document.createElement('button');
-        copy.className = 'copy-btn';
+        copy.className = 'action-btn';
         copy.textContent = 'Копировать';
         copy.onclick = function() {
           navigator.clipboard.writeText(text);
           copy.textContent = 'Скопировано ✓';
           setTimeout(function() { copy.textContent = 'Копировать'; }, 1500);
         };
-        row.appendChild(copy);
+        actions.appendChild(copy);
+
+        const nbBtn = document.createElement('button');
+        nbBtn.className = 'action-btn';
+        nbBtn.textContent = '📝 В тетрадь';
+        nbBtn.onclick = function() {
+          if (row.querySelector('.notebook-preview')) return;
+          const dataUrl = renderNotebookImage(text);
+          const wrap = document.createElement('div');
+          wrap.className = 'notebook-preview';
+
+          const nbImg = document.createElement('img');
+          nbImg.src = dataUrl;
+          wrap.appendChild(nbImg);
+
+          const dlLink = document.createElement('a');
+          dlLink.href = dataUrl;
+          dlLink.download = 'AliansariGPT_tetrad.png';
+          dlLink.className = 'action-btn';
+          dlLink.style.textDecoration = 'none';
+          dlLink.textContent = '⬇ Скачать фото тетради';
+          wrap.appendChild(dlLink);
+
+          row.appendChild(wrap);
+          chatBox.scrollTop = chatBox.scrollHeight;
+        };
+        actions.appendChild(nbBtn);
+
+        row.appendChild(actions);
+
+        if (autoNotebook) {
+          setTimeout(function() { nbBtn.click(); }, 100);
+        }
       }
 
       chatBox.appendChild(row);
@@ -563,28 +731,26 @@
       return row;
     }
 
-    async function callOpenRouter(messagesPayload, targetModel) {
-      const res = await fetch(OR_GATEWAY, {
+    async function callProxy(provider, modelId, messagesList, imgData, sysPrompt) {
+      const response = await fetch(PROXY_URL, {
         method: 'POST',
-        headers: {
-          'Authorization': 'Bearer ' + API_KEY,
-          'Content-Type': 'application/json'
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          model: targetModel,
-          messages: messagesPayload
+          provider: provider,
+          model: modelId,
+          messages: messagesList,
+          image: imgData,
+          systemPrompt: sysPrompt
         })
       });
 
-      const data = await res.json().catch(function() { return {}; });
-      if (!res.ok) {
-        const msg = (data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
+      const data = await response.json().catch(function() { return {}; });
+      if (!response.ok) {
+        const msg = (data.error && data.error.message) ? data.error.message : ('HTTP ' + response.status);
         throw new Error(msg);
       }
-
-      const content = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-      if (!content) throw new Error('Пустой ответ от модели');
-      return content;
+      if (!data.reply) throw new Error('Пустой ответ от нейросети');
+      return data.reply;
     }
 
     async function handleSend() {
@@ -592,54 +758,53 @@
       const image = attachedImage;
       if (!text && !image) return;
 
-      const userQuery = text || 'Разбери подробно, что изображено на этом фото.';
-      addBubble(userQuery, 'user', image);
+      const userQuery = text || 'Разбери подробно, что изображено на этом фото, и дай решение.';
+      const wantsNotebook = /тетрад|напиши от руки|листок|в клетку/i.test(userQuery);
+
+      addBubble(userQuery, 'user', image, false);
 
       msgInput.value = '';
       msgInput.style.height = 'auto';
       clearPhoto();
       sendBtn.disabled = true;
 
-      const loader = addBubble('...', 'ai', null);
-      const systemPrompt = 'Ты AliansariGPT — умный и дружелюбный ИИ-помощник. Отвечай на русском языке чётко, понятно и по делу.';
+      const loader = addBubble('...', 'ai', null, false);
+      const systemPrompt =
+        'Ты AliansariGPT — умный, харизматичный и дружелюбный ИИ-помощник. ' +
+        'В каждом своём ответе обязательно обращайся к пользователю словом «Масса» с живой естественной оценкой ' +
+        '(например: «Масса, красавчик!», «Отличный вопрос, Масса!», «Молодец, Масса, вот разбор:», «Тут немного запутанно, Масса, но сейчас решим»). ' +
+        'Отвечай на русском языке чётко, понятно и по делу, используя поиск Google, если вопрос касается свежих фактов, погоды или новостей.';
 
       try {
+        chatHistory.push({ role: 'user', content: userQuery });
+        if (chatHistory.length > 10) chatHistory = chatHistory.slice(-10);
+
         let answer = '';
         if (image) {
-          const visionPayload = [
-            { role: 'system', content: systemPrompt },
-            {
-              role: 'user',
-              content: [
-                { type: 'text', text: userQuery },
-                { type: 'image_url', image_url: { url: image } }
-              ]
-            }
-          ];
-          answer = await callOpenRouter(visionPayload, 'openrouter/free');
-        } else {
-          history.push({ role: 'user', content: userQuery });
-          if (history.length > 10) history = history.slice(-10);
-          const payload = [{ role: 'system', content: systemPrompt }].concat(history);
-
           try {
-            answer = await callOpenRouter(payload, selectedModel);
-          } catch (e1) {
-            answer = await callOpenRouter(payload, 'openrouter/free');
+            answer = await callProxy('gemini', 'gemini-2.5-flash', chatHistory, image, systemPrompt);
+          } catch (eImg) {
+            answer = await callProxy('openrouter', 'google/gemma-3-27b-it:free', chatHistory, image, systemPrompt);
+          }
+        } else {
+          try {
+            answer = await callProxy(selectedProvider, selectedModel, chatHistory, null, systemPrompt);
+          } catch (eTxt) {
+            const fallbackProvider = selectedProvider === 'gemini' ? 'openrouter' : 'gemini';
+            const fallbackModel = selectedProvider === 'gemini' ? 'openrouter/free' : 'gemini-2.5-flash';
+            answer = await callProxy(fallbackProvider, fallbackModel, chatHistory, null, systemPrompt);
           }
         }
 
         loader.remove();
-        addBubble(answer, 'ai', null);
+        addBubble(answer, 'ai', null, wantsNotebook);
 
-        if (!image) {
-          history.push({ role: 'assistant', content: answer });
-          if (history.length > 12) history = history.slice(-12);
-        }
+        chatHistory.push({ role: 'assistant', content: answer });
+        if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
 
       } catch (err) {
         loader.remove();
-        addBubble('Ошибка: ' + (err.message || 'проверьте интернет и попробуйте снова') + '.', 'ai', null);
+        addBubble('Масса, возникла заминка с сервером (' + (err.message || 'ошибка сети') + '). Попробуй ещё раз через пару секунд!', 'ai', null, false);
       } finally {
         sendBtn.disabled = false;
         updateSendButton();
@@ -647,12 +812,13 @@
     }
 
     function resetChat() {
-      history = [];
+      chatHistory = new Array();
       clearPhoto();
       chatBox.innerHTML = '<div class="hero-screen" id="hero-screen"><svg class="sparkle-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gemGrad2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4285f4"/><stop offset="50%" stop-color="#9b72cb"/><stop offset="100%" stop-color="#d96570"/></linearGradient></defs><path d="M12 2C12 7.5 16.5 12 22 12C16.5 12 12 16.5 12 22C12 16.5 7.5 12 2 12C7.5 12 12 7.5 12 2Z" fill="url(#gemGrad2)"/></svg><div class="hero-title">Узнайте, что можно делать с AliansariGPT</div></div>';
     }
   </script>
 </body>
 </html>
+
 
 
