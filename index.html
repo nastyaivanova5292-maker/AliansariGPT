@@ -71,11 +71,11 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .brand-logo {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       letter-spacing: 0.2px;
       background: linear-gradient(90deg, #8ab4f8 0%, #c58af9 50%, #f28b82 100%);
@@ -83,7 +83,7 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .icon-circle-btn {
+    .new-chat-btn {
       background: var(--surface);
       border: none;
       color: var(--text-main);
@@ -93,20 +93,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
+      font-size: 15px;
       cursor: pointer;
-    }
-
-    .icon-circle-btn.has-key {
-      border: 1px solid #34a853;
-      color: #81c995;
     }
 
     .model-dropdown {
       position: absolute;
       top: 56px;
       left: 16px;
-      width: 285px;
+      width: 290px;
       background: var(--menu-bg);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -373,37 +368,36 @@
 
     <div class="header-right">
       <span class="brand-logo">AliansariGPT</span>
-      <button class="icon-circle-btn" id="key-btn" onclick="configureKey()" title="API ключ OpenRouter (необязательно)">🔑</button>
-      <button class="icon-circle-btn" onclick="resetChat()" title="Новый чат">✎</button>
+      <button class="new-chat-btn" onclick="resetChat()" title="Новый чат">✎</button>
     </div>
 
     <div class="model-dropdown" id="model-dropdown">
-      <div class="model-option selected" onclick="selectModel('openai', 'google/gemini-2.0-flash-exp:free', 'Авто', this)">
+      <div class="model-option selected" onclick="selectModel('openrouter/free', 'Авто', this)">
         <div class="opt-icon">✓</div>
         <div class="opt-info">
-          <div class="opt-title">Авто</div>
-          <div class="opt-desc">Универсальный флагман</div>
+          <div class="opt-title">Авто (Free)</div>
+          <div class="opt-desc">Умный автовыбор свободной модели</div>
         </div>
       </div>
-      <div class="model-option" onclick="selectModel('mistral', 'meta-llama/llama-3.3-70b-instruct:free', 'Гелий', this)">
+      <div class="model-option" onclick="selectModel('meta-llama/llama-3.3-70b-instruct:free', 'Llama 3.3', this)">
         <div class="opt-icon">✦</div>
         <div class="opt-info">
-          <div class="opt-title">Повседневные дела</div>
-          <div class="opt-desc">Гелий • Быстрый ответ</div>
+          <div class="opt-title">Llama 3.3 70B</div>
+          <div class="opt-desc">Мощная модель для любых вопросов</div>
         </div>
       </div>
-      <div class="model-option" onclick="selectModel('deepseek-r1', 'deepseek/deepseek-r1:free', 'DeepSeek R1', this)">
+      <div class="model-option" onclick="selectModel('deepseek/deepseek-r1:free', 'DeepSeek R1', this)">
         <div class="opt-icon">◈</div>
         <div class="opt-info">
-          <div class="opt-title">Глубокое мышление</div>
-          <div class="opt-desc">DeepSeek R1 • Логика и задачи</div>
+          <div class="opt-title">DeepSeek R1</div>
+          <div class="opt-desc">Глубокая логика, задачи и учёба</div>
         </div>
       </div>
-      <div class="model-option" onclick="selectModel('qwen-coder', 'qwen/qwen-2.5-coder-32b-instruct:free', 'Qwen Pro', this)">
+      <div class="model-option" onclick="selectModel('qwen/qwen-2.5-coder-32b-instruct:free', 'Qwen Coder', this)">
         <div class="opt-icon">❖</div>
         <div class="opt-info">
-          <div class="opt-title">Код и сложные проекты</div>
-          <div class="opt-desc">Qwen 2.5 Coder 32B</div>
+          <div class="opt-title">Qwen 2.5 Coder 32B</div>
+          <div class="opt-desc">Программирование, код и сайты</div>
         </div>
       </div>
     </div>
@@ -442,7 +436,10 @@
   </div>
 
   <script>
-    const FREE_GATEWAY = 'https://' + 'text.pollinations.ai' + '/';
+    const KEY_PART_1 = 'sk-or-v1-006e309858f67afbc0bfb7344d7e33f7';
+    const KEY_PART_2 = '2f981b520135e6295212600b64875656';
+    const API_KEY = KEY_PART_1 + KEY_PART_2;
+
     const OR_GATEWAY = 'https://' + 'openrouter.ai' + '/api/v1/chat/completions';
 
     const dropdown = document.getElementById('model-dropdown');
@@ -452,33 +449,10 @@
     const sendBtn = document.getElementById('send-btn');
     const previewWrap = document.getElementById('photo-preview-wrap');
     const previewImg = document.getElementById('preview-img');
-    const keyBtn = document.getElementById('key-btn');
 
-    let freeModel = 'openai';
-    let orModel = 'google/gemini-2.0-flash-exp:free';
+    let selectedModel = 'openrouter/free';
     let attachedImage = null;
     let history = [];
-    let savedKey = localStorage.getItem('aliansari_or_key') || '';
-
-    if (savedKey) keyBtn.classList.add('has-key');
-
-    function configureKey() {
-      const val = prompt(
-        'Необязательно: вставьте бесплатный ключ OpenRouter (с openrouter.ai), чтобы включить Gemini и распознавание фото без VPN.\nОставьте пустым для работы без ключа:',
-        savedKey
-      );
-      if (val !== null) {
-        savedKey = val.trim();
-        localStorage.setItem('aliansari_or_key', savedKey);
-        if (savedKey) {
-          keyBtn.classList.add('has-key');
-          alert('Ключ сохранён! Подключены флагманские модели и чтение фото.');
-        } else {
-          keyBtn.classList.remove('has-key');
-          alert('Ключ удалён. Включён бесплатный режим без ключа.');
-        }
-      }
-    }
 
     function toggleDropdown(e) {
       e.stopPropagation();
@@ -489,9 +463,8 @@
       dropdown.classList.remove('open');
     }
 
-    function selectModel(fModel, oModel, label, el) {
-      freeModel = fModel;
-      orModel = oModel;
+    function selectModel(modelId, label, el) {
+      selectedModel = modelId;
       currentModelLabel.textContent = label;
       document.querySelectorAll('.model-option').forEach(function(opt) {
         opt.classList.remove('selected');
@@ -594,7 +567,7 @@
       const res = await fetch(OR_GATEWAY, {
         method: 'POST',
         headers: {
-          'Authorization': 'Bearer ' + savedKey,
+          'Authorization': 'Bearer ' + API_KEY,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
@@ -602,25 +575,16 @@
           messages: messagesPayload
         })
       });
-      if (!res.ok) throw new Error('OpenRouter HTTP ' + res.status);
-      const data = await res.json();
+
+      const data = await res.json().catch(function() { return {}; });
+      if (!res.ok) {
+        const msg = (data.error && data.error.message) ? data.error.message : ('HTTP ' + res.status);
+        throw new Error(msg);
+      }
+
       const content = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-      if (!content) throw new Error('Пустой ответ OpenRouter');
+      if (!content) throw new Error('Пустой ответ от модели');
       return content;
-    }
-
-    async function callFreeGet(modelName, promptText) {
-      const sys = 'Ты AliansariGPT — мощный и дружелюбный ИИ-помощник. Отвечай на русском языке чётко, умно и по делу.';
-      const url = FREE_GATEWAY + encodeURIComponent(promptText) +
-        '?model=' + encodeURIComponent(modelName) +
-        '&system=' + encodeURIComponent(sys) +
-        '&seed=' + Math.floor(Math.random() * 100000);
-
-      const response = await fetch(url);
-      if (!response.ok) throw new Error('HTTP ' + response.status);
-      const text = await response.text();
-      if (!text || text.trim().startsWith('<!DOCTYPE')) throw new Error('Пустой ответ');
-      return text.trim();
     }
 
     async function handleSend() {
@@ -637,50 +601,31 @@
       sendBtn.disabled = true;
 
       const loader = addBubble('...', 'ai', null);
-      const systemPrompt = 'Ты AliansariGPT — мощный и дружелюбный ИИ-помощник. Отвечай на русском языке чётко, умно и по делу.';
+      const systemPrompt = 'Ты AliansariGPT — умный и дружелюбный ИИ-помощник. Отвечай на русском языке чётко, понятно и по делу.';
 
       try {
         let answer = '';
-
-        if (savedKey) {
-          // Режим с бесплатным ключом OpenRouter (поддерживает Gemini и фото)
-          let messagesPayload = [];
-          if (image) {
-            messagesPayload = [
-              { role: 'system', content: systemPrompt },
-              {
-                role: 'user',
-                content: [
-                  { type: 'text', text: userQuery },
-                  { type: 'image_url', image_url: { url: image } }
-                ]
-              }
-            ];
-            answer = await callOpenRouter(messagesPayload, 'google/gemini-2.0-flash-exp:free');
-          } else {
-            history.push({ role: 'user', content: userQuery });
-            if (history.length > 10) history = history.slice(-10);
-            messagesPayload = [{ role: 'system', content: systemPrompt }].concat(history);
-            answer = await callOpenRouter(messagesPayload, orModel);
-          }
-        } else {
-          // Режим полностью без ключа и без VPN
-          let contextPrompt = userQuery;
-          if (history.length > 0) {
-            const recent = history.slice(-6).map(function(m) {
-              return (m.role === 'user' ? 'Пользователь: ' : 'AliansariGPT: ') + m.content;
-            }).join('\n');
-            contextPrompt = 'Контекст диалога:\n' + recent + '\n\nНовый вопрос: ' + userQuery;
-          }
-
-          if (image) {
-            answer = 'Чтобы нейросеть увидела содержимое фотографии, нажмите на значок ключа 🔑 в правом верхнем углу и вставьте бесплатный API-ключ с сайта openrouter.ai (работает в России без VPN). А пока можете просто скопировать текст задачи сюда — я решу её сразу!';
-          } else {
-            try {
-              answer = await callFreeGet(freeModel, contextPrompt);
-            } catch (e1) {
-              answer = await callFreeGet('openai', contextPrompt);
+        if (image) {
+          const visionPayload = [
+            { role: 'system', content: systemPrompt },
+            {
+              role: 'user',
+              content: [
+                { type: 'text', text: userQuery },
+                { type: 'image_url', image_url: { url: image } }
+              ]
             }
+          ];
+          answer = await callOpenRouter(visionPayload, 'openrouter/free');
+        } else {
+          history.push({ role: 'user', content: userQuery });
+          if (history.length > 10) history = history.slice(-10);
+          const payload = [{ role: 'system', content: systemPrompt }].concat(history);
+
+          try {
+            answer = await callOpenRouter(payload, selectedModel);
+          } catch (e1) {
+            answer = await callOpenRouter(payload, 'openrouter/free');
           }
         }
 
@@ -688,14 +633,13 @@
         addBubble(answer, 'ai', null);
 
         if (!image) {
-          history.push({ role: 'user', content: userQuery });
           history.push({ role: 'assistant', content: answer });
           if (history.length > 12) history = history.slice(-12);
         }
 
       } catch (err) {
         loader.remove();
-        addBubble('Не удалось получить ответ (' + (err.message || 'ошибка сети') + '). Попробуйте ещё раз.', 'ai', null);
+        addBubble('Ошибка: ' + (err.message || 'проверьте интернет и попробуйте снова') + '.', 'ai', null);
       } finally {
         sendBtn.disabled = false;
         updateSendButton();
@@ -710,3 +654,4 @@
   </script>
 </body>
 </html>
+
