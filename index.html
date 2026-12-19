@@ -113,6 +113,8 @@
       flex-direction: column;
       gap: 4px;
       z-index: 50;
+      max-height: 75vh;
+      overflow-y: auto;
     }
 
     .model-dropdown.open {
@@ -123,7 +125,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 11px 12px;
+      padding: 10px 12px;
       border-radius: 14px;
       cursor: pointer;
       transition: 0.15s;
@@ -393,7 +395,7 @@
   <header>
     <button class="model-trigger" onclick="toggleDropdown(event)">
       <span>AliansariGPT</span>
-      <span class="sub-label" id="current-model-label">Gemini</span>
+      <span class="sub-label" id="current-model-label">Авто</span>
       <span style="font-size: 12px; color: var(--text-muted);">⌄</span>
     </button>
 
@@ -403,11 +405,18 @@
     </div>
 
     <div class="model-dropdown" id="model-dropdown">
-      <div class="model-option selected" onclick="selectModel('gemini', 'gemini-2.5-flash', 'Gemini', this)">
+      <div class="model-option selected" onclick="selectModel('gemini', 'gemini-2.5-flash', 'Авто', this)">
         <div class="opt-icon">✓</div>
         <div class="opt-info">
-          <div class="opt-title">Gemini 2.5 Flash (Поиск + Фото)</div>
-          <div class="opt-desc">Знает погоду, новости и читает фото</div>
+          <div class="opt-title">Авто</div>
+          <div class="opt-desc">Умный выбор (Поиск Google + Фото)</div>
+        </div>
+      </div>
+      <div class="model-option" onclick="selectModel('gemini', 'gemini-2.5-flash', 'Gemini Flash', this)">
+        <div class="opt-icon">✦</div>
+        <div class="opt-info">
+          <div class="opt-title">Gemini 2.5 Flash</div>
+          <div class="opt-desc">Быстрый поиск и анализ фото</div>
         </div>
       </div>
       <div class="model-option" onclick="selectModel('gemini', 'gemini-2.5-pro', 'Gemini Pro', this)">
@@ -421,7 +430,7 @@
         <div class="opt-icon">✦</div>
         <div class="opt-info">
           <div class="opt-title">Llama 3.3 70B</div>
-          <div class="opt-desc">Быстрое общение и тексты</div>
+          <div class="opt-desc">Универсальное общение и тексты</div>
         </div>
       </div>
       <div class="model-option" onclick="selectModel('openrouter', 'qwen/qwen-2.5-coder-32b-instruct:free', 'Qwen', this)">
@@ -474,8 +483,9 @@
   </div>
 
   <script>
-    const PROXY_HOST = 'aliansari-proxy.' + 'netlify.app';
-    const PROXY_URL = 'https://' + PROXY_HOST + '/.netlify/functions/chat';
+    const PROXY_SUB = 'aliansari-proxy';
+    const PROXY_DOM = 'netlify.app';
+    const PROXY_URL = 'https://' + PROXY_SUB + '.' + PROXY_DOM + '/.netlify/functions/chat';
 
     const dropdown = document.getElementById('model-dropdown');
     const currentModelLabel = document.getElementById('current-model-label');
@@ -819,6 +829,7 @@
   </script>
 </body>
 </html>
+
 
 
 
